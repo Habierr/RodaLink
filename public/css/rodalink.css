@@ -1,0 +1,100 @@
+/* RodaLink theme: olive green on top of Bootstrap 5 */
+:root {
+    --rl-olive: #5A6B2B;
+    --rl-olive-dark: #3E4A1A;
+    --rl-olive-light: #ECEFDB;
+    --rl-sidebar: #2F3618;
+    --rl-bg: #F6F6EF;
+}
+
+body { background: var(--rl-bg); color: #1F2329; }
+a { color: var(--rl-olive); }
+a:hover { color: var(--rl-olive-dark); }
+
+.btn-primary {
+    --bs-btn-bg: var(--rl-olive);
+    --bs-btn-border-color: var(--rl-olive);
+    --bs-btn-hover-bg: var(--rl-olive-dark);
+    --bs-btn-hover-border-color: var(--rl-olive-dark);
+    --bs-btn-active-bg: var(--rl-olive-dark);
+    --bs-btn-active-border-color: var(--rl-olive-dark);
+    --bs-btn-disabled-bg: var(--rl-olive);
+    --bs-btn-disabled-border-color: var(--rl-olive);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--rl-olive);
+    --bs-btn-border-color: var(--rl-olive);
+    --bs-btn-hover-bg: var(--rl-olive);
+    --bs-btn-hover-border-color: var(--rl-olive);
+    --bs-btn-active-bg: var(--rl-olive-dark);
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--rl-olive);
+    box-shadow: 0 0 0 .2rem rgba(90, 107, 43, .25);
+}
+.page-link { color: var(--rl-olive); }
+.active > .page-link, .page-link.active { background: var(--rl-olive); border-color: var(--rl-olive); }
+.nav-pills .nav-link { color: #1F2329; border: 1px solid #D0D4DA; background: #fff; }
+.nav-pills .nav-link.active { background: var(--rl-olive); border-color: var(--rl-olive); }
+
+/* Logo */
+.rl-logo { width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+
+/* Admin layout: sidebar stays put while the page scrolls */
+.rl-sidebar {
+    background: var(--rl-sidebar);
+    color: #fff;
+    width: 240px;
+    flex: none;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+}
+.rl-sidebar .nav-link { color: #E1E5CF; border-radius: 8px; padding: .7rem .85rem; }
+.rl-sidebar .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.rl-sidebar .nav-link.active { background: var(--rl-olive); color: #fff; }
+.rl-sidebar .rl-logout { margin-top: auto; border-top: 1px solid #4A5428; padding-top: 1rem; }
+.rl-main { flex: 1; min-width: 0; padding: 2rem; }
+
+@media (max-width: 767.98px) {
+    .rl-shell { flex-direction: column; }
+    .rl-sidebar { width: 100%; height: auto; position: static; }
+    .rl-sidebar .rl-logout { margin-top: 1rem; }
+    .rl-main { padding: 1.25rem; }
+}
+
+.rl-card { background: #fff; border: 1px solid #D0D4DA; border-radius: 12px; }
+.rl-stat { font-size: 2rem; font-weight: 600; }
+.rl-thumb { width: 64px; height: 42px; object-fit: cover; border-radius: 6px; background: #ECEEF1; }
+.badge.rl-badge-olive { background: var(--rl-olive-light); color: var(--rl-olive-dark); }
+
+/* Customer layout */
+.rl-topbar { background: #fff; border-bottom: 1px solid #D0D4DA; }
+.rl-topbar .nav-link { color: #1F2329; border-radius: 8px; padding: .5rem .85rem; }
+.rl-topbar .nav-link.active { background: var(--rl-olive-light); color: var(--rl-olive-dark); font-weight: 500; }
+.rl-car-img { width: 100%; height: 170px; object-fit: cover; background: #ECEEF1; display: flex; align-items: center; justify-content: center; color: #5B6370; font-size: .85rem; }
+.rl-pay-option { border: 1px solid #D0D4DA; border-radius: 10px; padding: .9rem 1rem; cursor: pointer; }
+.rl-pay-option:has(input:checked) { border-color: var(--rl-olive); background: #F5F7EC; }
+.form-check-input:checked { background-color: var(--rl-olive); border-color: var(--rl-olive); }
+
+/* Login / register: full-screen car photo with a dark olive overlay.
+   Put your photo at public/images/login-bg.jpg */
+.rl-auth {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    background-color: #59633A;
+    background-image: linear-gradient(rgba(30, 36, 12, .55), rgba(30, 36, 12, .55)), url('../images/login-bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+.rl-auth-card { width: 100%; max-width: 430px; background: #fff; border-radius: 14px; padding: 2.25rem 2rem; box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+
+.rl-auth-card.rl-auth-wide { max-width: 760px; }
+.rl-doc { width: 100%; max-width: 320px; height: 200px; object-fit: contain; background: #F6F6EF; border: 1px solid #D0D4DA; border-radius: 10px; }
+.rl-section-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #5B6370; font-weight: 600; }
