@@ -58,12 +58,14 @@ class BookingController extends Controller
                 'end_date' => $data['end_date'],
                 'total_days' => $days,
                 'total_price' => $total,
+                'status' => 'pending',
                 'note' => $data['note'] ?? null,
             ]);
 
             $booking->payment()->create([
                 'method' => $data['payment_method'],
                 'amount' => $total,
+                'status' => 'unpaid',
             ]);
 
             return $booking;
